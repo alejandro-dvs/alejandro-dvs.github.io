@@ -26,10 +26,13 @@
       {{ if $headshot }}
         {{ $webp := $headshot.Resize "560x webp q90" }}
         {{ $fallback := $headshot.Resize "560x q90" }}
-      <picture>
-        <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
-        <img src="{{ $fallback.RelPermalink }}" alt="Alejandro del Valle" loading="eager">
-      </picture>
+      <div class="hero-portrait">
+        <picture>
+          <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
+          <img src="{{ $fallback.RelPermalink }}" alt="Alejandro del Valle" loading="eager">
+        </picture>
+        <canvas class="hero-pixels" aria-hidden="true"></canvas>
+      </div>
       {{ else }}
       <img src="/images/headshot-placeholder.svg" alt="Alejandro del Valle">
       {{ end }}

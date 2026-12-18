@@ -498,6 +498,78 @@
     });
   }
 
+  // Portrait hover effect: the photo coarsens into raster pixels in the site teal.
+  // Hover on desktop, tap to toggle on touch screens; off when reduced motion is requested.
+  function initPortraitPixels() {
+    const wrap = document.querySelector('.hero-portrait');
+    const img = wrap?.querySelector('img');
+    const canvas = wrap?.querySelector('.hero-pixels');
+    if (!img || !canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const MIN_CELL = 4, MAX_CELL = 12, W = 560;   // 560 / 12 = about 47 pixels across
+    const ramp = ['#0b2624', '#124340', '#1a5f5a', '#4f8b86', '#93b9b5', '#cfe0de', '#f3f7f6']
+      .map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+    const colour = v => {
+      const x = Math.min(0.9999, Math.max(0, v)) * (ramp.length - 1), i = Math.floor(x), f = x - i;
+      return 'rgb(' + ramp[i].map((c, k) => Math.round(c + (ramp[i + 1][k] - c) * f)) + ')';
+    };
+
+    const g = canvas.getContext('2d');
+    const small = document.createElement('canvas');
+    const sg = small.getContext('2d', { willReadFrequently: true });
+    let H = 0, t = 0, target = 0, running = false;
+
+    function draw() {
+      const cell = MIN_CELL + t * (MAX_CELL - MIN_CELL);
+      const cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+      // Let the browser average the photo down to one sample per cell. The
+      // small inset skips the dark border that is part of the image file.
+      const m = img.naturalWidth * 0.012;
+      small.width = cols; small.height = rows;
+      sg.drawImage(img, m, m, img.naturalWidth - 2 * m, img.naturalHeight - 2 * m, 0, 0, cols, rows);
+      const d = sg.getImageData(0, 0, cols, rows).data;
+      const lum = new Float32Array(cols * rows);
+      let lo = 1, hi = 0;
+      for (let i = 0; i < lum.length; i++) {
+        lum[i] = (0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]) / 255;
+        lo = Math.min(lo, lum[i]); hi = Math.max(hi, lum[i]);
+      }
+      g.clearRect(0, 0, W, H);
+      g.globalAlpha = Math.min(1, t * 1.6);
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          g.fillStyle = colour((lum[j * cols + i] - lo) / (hi - lo || 1));
+          g.fillRect(i * cell, j * cell, cell + 0.6, cell + 0.6);
+        }
+      }
+    }
+
+    function frame() {
+      t += (target - t) * 0.1;
+      if (Math.abs(target - t) < 0.004) t = target;
+      if (t < 0.01) g.clearRect(0, 0, W, H); else draw();
+      if (t !== target) requestAnimationFrame(frame); else running = false;
+    }
+
+    function go(value) {
+      if (!img.complete || !img.naturalWidth) return;
+      if (!H) {
+        H = Math.round(W * img.naturalHeight / img.naturalWidth);
+        canvas.width = W; canvas.height = H;
+      }
+      target = value;
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    }
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      wrap.addEventListener('mouseenter', () => go(1));
+      wrap.addEventListener('mouseleave', () => go(0));
+    } else {
+      wrap.addEventListener('click', () => go(target ? 0 : 1));
+    }
+  }
+
   // Initialize when DOM is ready
   document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
@@ -509,5 +581,6 @@
     initScrollProgress();
     initBackToTop();
     initDarkMode();
+    initPortraitPixels();
   });
 })();
