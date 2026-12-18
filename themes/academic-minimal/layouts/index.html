@@ -24,6 +24,9 @@
     <div class="hero-photo">
       {{ $headshot := resources.Get "images/headshot.jpg" }}
       {{ if $headshot }}
+        {{/* The file has a black rounded border on white drawn into it; trim it
+             so the corners do not show on the dark theme. */}}
+        {{ $headshot = $headshot.Crop "1705x2255 Center" }}
         {{ $webp := $headshot.Resize "560x webp q90" }}
         {{ $fallback := $headshot.Resize "560x q90" }}
       <div class="hero-portrait">

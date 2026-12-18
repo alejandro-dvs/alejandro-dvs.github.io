@@ -523,11 +523,9 @@
     function draw() {
       const cell = MIN_CELL + t * (MAX_CELL - MIN_CELL);
       const cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
-      // Let the browser average the photo down to one sample per cell. The
-      // small inset skips the dark border that is part of the image file.
-      const m = img.naturalWidth * 0.012;
+      // Let the browser average the photo down to one sample per cell.
       small.width = cols; small.height = rows;
-      sg.drawImage(img, m, m, img.naturalWidth - 2 * m, img.naturalHeight - 2 * m, 0, 0, cols, rows);
+      sg.drawImage(img, 0, 0, cols, rows);
       const d = sg.getImageData(0, 0, cols, rows).data;
       const lum = new Float32Array(cols * rows);
       let lo = 1, hi = 0;

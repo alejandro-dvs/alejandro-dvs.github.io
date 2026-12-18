@@ -13,7 +13,7 @@ paper_url: "https://doi.org/10.1017/S0022109023000728"
 preprint_url: "https://www.federalreserve.gov/econres/feds/files/2022015pap.pdf"
 abstract: "We study household credit responses to Hurricane Harvey using new, geographically granular data on credit cards, mortgages, and flooding. Estimates from a differences-in-differences design that exploits the flooding gradient show that affected households only borrow at low-interest rates, often using promotional (zero interest) cards and that they quickly pay down balances. We also document that take-up of forbearance (borrowing by missing mortgage payments without penalty) increases with flooding. These results are attenuated in floodplains, particularly in structures subject by code to physical hardening. Our results indicate that credit acts as a substitute for the lack of physical hardening."
 image: "hurricane-harvey.jpg"
-featured: true
+featured: false
 audio_en: "Harvey.mp3"
 topics:
   - Natural Disasters

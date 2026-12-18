@@ -35,7 +35,7 @@ image_sequence:
   - "fonden-sequence/rf_pre_20.jpeg"
   - "fonden-sequence/rf_pre_21.jpeg"
   - "fonden-sequence/rf_pre_22.jpeg"
-featured: true
+featured: false
 audio_en: "Fonden1.mp3"
 audio_es: "Fonden1_spanish.mp3"
 topics:

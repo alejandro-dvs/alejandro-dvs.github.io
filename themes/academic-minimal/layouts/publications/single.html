@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="page-section publications-section">
+  <div class="section-inner">
+    <h1 class="sr-only">{{ .Title }}</h1>
+    <div class="publications-list">
+      {{ partial "publication-card.html" . }}
+    </div>
+    <p class="text-center mt-xl">
+      <a href="/publications/" class="pub-link pub-link--secondary" style="font-size: var(--text-sm); padding: var(--space-sm) var(--space-lg);">
+        ← All publications
+      </a>
+    </p>
+  </div>
+</section>
+{{ end }}
