@@ -44,9 +44,9 @@ topics:
 finding: "Indexed disaster funds substantially accelerate economic recovery by providing rapid, predictable resources."
 media:
   - name: "New York Times (Live)"
-    url: "https://www.nytimes.com/live/2023/10/25/world/hurricane-otis-mexico-news?searchResultPosition=1#mexico-disaster-relief-funds"
+    url: "https://www.nytimes.com/live/2023/10/25/world/hurricane-otis-mexico-news#mexico-disaster-relief-funds"
   - name: "New York Times (Print Edition)"
-    url: "https://www.nytimes.com/2023/10/25/world/americas/hurricane-otis-mexico-impact.html?searchResultPosition=2"
+    url: "https://www.nytimes.com/2023/10/25/world/americas/hurricane-otis-mexico-impact.html"
   - name: "New York Times (Español)"
     url: "https://www.nytimes.com/es/2023/10/25/espanol/huracan-otis-mexico-acapulco.html"    
   - name: "VoxDev Talks (Podcast)"

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.LanguageCode | default "en" }}">
 <head>
+  {{/* Page description, else the paper's one-line finding, else the site description */}}
+  {{ $desc := .Description | default .Params.finding | default .Site.Params.description }}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta name="description" content="{{ $desc }}">
   <meta name="author" content="{{ .Site.Params.author }}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://alejandro-dvs.goatcounter.com; media-src 'self';">
@@ -30,7 +32,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="{{ .Title }}">
-  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
   {{/* Open Graph Image - use publication image, or fallback to headshot */}}
@@ -62,7 +64,7 @@
   {{ end }}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ .Title }}">
-  <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta name="twitter:description" content="{{ $desc }}">
   {{ with $ogImage }}<meta name="twitter:image" content="{{ . }}">{{ end }}
   <meta property="og:site_name" content="{{ .Site.Title }}">
 </head>

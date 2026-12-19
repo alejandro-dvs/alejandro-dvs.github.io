@@ -192,7 +192,8 @@ small {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: var(--max-width);
+  /* padding sits inside the box here, so add it to line up with the sections */
+  max-width: calc(var(--max-width) + 2 * var(--space-xl));
   margin: 0 auto;
   padding: var(--space-lg) var(--space-xl);
 }
@@ -599,7 +600,7 @@ main {
 
 .publication-year {
   flex-shrink: 0;
-  width: 80px;
+  width: 112px;   /* "2026" is about 78px wide; leave room for the padding and rule */
   font-family: var(--font-serif);
   font-size: var(--text-3xl);
   font-weight: 700;
@@ -1684,6 +1685,21 @@ h2.publication-year {
   --color-accent: #2eb8b0;
   --color-accent-hover: #25a39c;
   --color-accent-light: #1a3533;
+}
+
+/* White on the bright dark-mode teal is about 2.4:1; dark text is about 8:1 */
+[data-theme="dark"] .skip-link,
+[data-theme="dark"] .cv-download-btn,
+[data-theme="dark"] .interest-tag.is-active,
+[data-theme="dark"] .abstract-toggle[aria-expanded="true"] .abstract-toggle-icon,
+[data-theme="dark"] .pub-link--primary,
+[data-theme="dark"] .pub-link--primary:hover,
+[data-theme="dark"] .pub-link--cite:hover,
+[data-theme="dark"] .cite-format-tab.is-active,
+[data-theme="dark"] .cite-copy-btn,
+[data-theme="dark"] .back-to-top:hover,
+[data-theme="dark"] .dark-mode-toggle:hover {
+  color: #0e1f1e;
 }
 
 [data-theme="dark"] .dark-mode-toggle .icon-moon { display: none; }

@@ -32,7 +32,7 @@ topics:
 finding: "Droughts force power systems to shift from hydropower to fossil fuels, significantly worsening air quality and health outcomes."
 media:
   - name: "PreventionWeb"
-    url: "https://www.preventionweb.net/publication/droughts-worsen-air-quality-shifting-power-generation-latin-america-and-caribbean#:~:text=de%20la%20Fuente-,Droughts%20worsen%20air%20quality%20by%20shifting%20power,Latin%20America%20and%20the%20Caribbean&text=This%20paper%20studies%20how%20air,droughts%20that%20affect%20hydropower%20generation."
+    url: "https://www.preventionweb.net/publication/droughts-worsen-air-quality-shifting-power-generation-latin-america-and-caribbean"
   - name: "MSN"
     url: "https://www.msn.com/en-us/weather/topstories/droughts-making-air-deadlier-in-latin-america-study-finds/ar-AA1LlaP6"
   - name: "ScienMag"
@@ -40,7 +40,7 @@ media:
   - name: "Bioengineer"
     url: "https://bioengineer.org/droughts-degrade-air-quality-by-shifting-power-sources/"
   - name: "Futurity"
-    url: "https://www.futurity.org/droughts-worsen-air-quality-3293552/?utm_source=rss&utm_medium=rss&utm_campaign=droughts-worsen-air-quality-3293552"
+    url: "https://www.futurity.org/droughts-worsen-air-quality-3293552/"
   - name: "Phys.org"
     url: "https://phys.org/news/2025-08-droughts-air-deadlier-latin-america.html"
 audio_en: "Droughts.mp3"
