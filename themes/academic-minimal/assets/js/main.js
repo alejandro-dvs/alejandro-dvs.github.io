@@ -407,13 +407,11 @@
         publications.forEach(pub => {
           const topics = pub.dataset.topics || '';
 
-          if (filter === 'all') {
-            pub.classList.remove('is-hidden');
-          } else if (topics.includes(filter)) {
-            pub.classList.remove('is-hidden');
-          } else {
-            pub.classList.add('is-hidden');
-          }
+          // "all" is the curated selection; a topic shows every paper tagged with it.
+          const show = filter === 'all'
+            ? pub.dataset.featured === 'true'
+            : topics.split(',').includes(filter);
+          pub.classList.toggle('is-hidden', !show);
         });
       });
     });

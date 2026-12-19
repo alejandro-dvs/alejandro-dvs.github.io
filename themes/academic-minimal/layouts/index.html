@@ -13,7 +13,7 @@
 
       {{ with .Params.interests }}
       <div class="research-interests">
-        <button class="interest-tag is-active" data-filter="all">All Research</button>
+        <button class="interest-tag is-active" data-filter="all">Selected</button>
         {{ range . }}
         <button class="interest-tag" data-filter="{{ . | urlize }}">{{ . }}</button>
         {{ end }}
@@ -96,10 +96,11 @@
            matter: lead publication first, then working papers, then the back
            catalogue by year. Sorting explicitly because Hugo's implicit default
            falls back to title order, which buried the newest paper last. */}}
-      {{ $featured := where (where .Site.RegularPages "Section" "publications") ".Params.featured" true }}
-      {{ $featured = sort $featured ".Params.weight" }}
-      {{ range $featured }}
-      <div class="publication-wrapper" data-topics="{{ range .Params.topics }}{{ . | urlize }},{{ end }}">
+      {{/* Every paper is rendered. The first tab shows only the featured ones;
+           a topic tab shows every paper with that topic (main.js). */}}
+      {{ $pubs := sort (where .Site.RegularPages "Section" "publications") ".Params.weight" }}
+      {{ range $pubs }}
+      <div class="publication-wrapper{{ if not .Params.featured }} is-hidden{{ end }}" data-featured="{{ if .Params.featured }}true{{ else }}false{{ end }}" data-topics="{{ range .Params.topics }}{{ . | urlize }},{{ end }}">
         {{ partial "publication-card.html" . }}
       </div>
       {{ end }}
