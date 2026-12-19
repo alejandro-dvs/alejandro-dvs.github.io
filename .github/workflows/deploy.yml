@@ -31,11 +31,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.140.1
+      HUGO_VERSION: 0.154.5
+      # SHA-256 of hugo_extended_${HUGO_VERSION}_linux-amd64.deb, from the
+      # release's checksums.txt. Update it together with HUGO_VERSION.
+      HUGO_SHA256: a2c455de750d5aa10563e222baaecce3b4c5401075cd9404ace442f86322c535
     steps:
       - name: Install Hugo CLI
         run: |
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
+          && echo "${HUGO_SHA256}  ${{ runner.temp }}/hugo.deb" | sha256sum --check \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
 
       - name: Checkout
